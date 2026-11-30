@@ -19,12 +19,12 @@ test('keyboard users receive focus on the contact shortcut', async ({ page }) =>
   await expect(page.getByRole('link', { name: /ir a contacto/i })).toHaveCSS('outline-style', 'solid')
 })
 
-test('v2 preserves every photograph without cropping, reflows, and respects reduced motion', async ({ page }) => {
+test('preserves photographs outside the hero without cropping, reflows, and respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await expect(page.locator('#presentacion img[src*="rtc-campo-01"]')).toBeVisible()
+  await expect(page.locator('#presentacion .hero-slide.is-active img')).toBeVisible()
   const photos = page.locator('img[src*="/photos/"]')
-  await expect(photos).toHaveCount(5)
+  await expect(photos).toHaveCount(4)
   for (const photo of await photos.all()) {
     await photo.scrollIntoViewIfNeeded()
     await expect(photo).toBeVisible()

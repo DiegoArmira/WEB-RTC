@@ -40,9 +40,9 @@ test('provides semantic landmarks, contact links, and an internal contact shortc
   expect(screen.getByRole('link', { name: /3905 9217/i })).toHaveAttribute('href', 'tel:+50239059217')
 })
 
-test('v2 opens with a contextual RTC photograph and preserves complete service cards', () => {
+test('spec 002 opens with the authorized carousel and preserves complete service cards', () => {
   const { container } = render(<App />)
-  expect(container.querySelector('#presentacion img[src*="rtc-campo-01"]')).toBeInTheDocument()
+  expect(container.querySelectorAll('#presentacion .hero-slide img')).toHaveLength(4)
   const cards = container.querySelectorAll('#servicios article')
   expect(cards).toHaveLength(4)
   services.forEach(([title, text], index) => {
@@ -64,6 +64,6 @@ test('v2 removes inferred photo copy and associates photos only with documented 
   // The canonical sources do not identify a photograph as belonging to any named project.
   expect(container.querySelector('.case img[src*="/photos/"]')).toBeNull()
   expect(screen.queryByText(/Cómo trabajamos/i)).not.toBeInTheDocument()
-  const allowed = /rtc-consultoria|swisscontact|save-the-children|global-communities|helvetas|creative-associates|rtc-(campo|capacitacion|experiencia|territorio|investigacion)-01/
+  const allowed = /private-spec002\/hero-0[1-4]|rtc-consultoria|swisscontact|save-the-children|global-communities|helvetas|creative-associates|rtc-(campo|capacitacion|experiencia|territorio|investigacion)-01/
   container.querySelectorAll('img').forEach((img) => expect(img.getAttribute('src')).toMatch(allowed))
 })

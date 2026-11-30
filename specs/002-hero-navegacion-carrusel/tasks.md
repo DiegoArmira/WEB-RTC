@@ -1,0 +1,11 @@
+# Tareas — Spec 002
+- [x] Recuperar exclusivamente rama feature y verificar cambio documental/HEAD/upstream/árbol.
+- [x] Leer spec, handoff, reglas, corpus, skill y cinco H02.
+- [x] Redactar plan técnico y visual antes de código.
+- [x] Añadir pruebas y registrar rojo inicial real.
+- [x] Provisionar derivados privados con exclusión verificable y SHA256.
+- [x] Implementar encabezado, navegación, carrusel y franja; preservar demás bloques.
+- [x] Ejecutar typecheck, build, test:run, test:e2e, test:a11y.
+- [x] Capturar evidencia privada y revisar composición/contraste/encuadres.
+- [x] Completar matriz y guía de QA; revisar diff/staging y commit local sin binarios.
+- [ ] QA técnico independiente por Office y aceptación ORQ (externos a esta ejecución).

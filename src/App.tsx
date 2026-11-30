@@ -1,8 +1,7 @@
 ﻿import rtcLogo from './assets/brand/rtc-consultoria.png'
 import { cases, photos, services } from './content'
 import './App.css'
-
-const intro = 'RTC Consultoría acompaña a instituciones públicas, organizaciones y organismos de cooperación en procesos de desarrollo. Su experiencia integra investigación social, diagnósticos, análisis de contexto, levantamiento y sistematización de información cualitativa y cuantitativa, líneas de base, evaluaciones, planificación, monitoreo y fortalecimiento de capacidades.'
+import Hero from './Hero'
 
 function Photo({ photo, eager = false }: { photo: typeof photos[number]; eager?: boolean }) {
   return <img className={`context-photo photo-${photo.id}`} src={photo.src} alt={photo.alt}
@@ -11,20 +10,7 @@ function Photo({ photo, eager = false }: { photo: typeof photos[number]; eager?:
 
 function App() {
   return <>
-    <header className="hero" id="presentacion">
-      <div className="shell">
-        <img className="brand" src={rtcLogo} alt="RTC Consultoría, Fortaleciendo el talento humano" width="432" height="206" />
-        <div className="opening-grid">
-          <div className="opening-copy">
-            <p className="motto">Fortaleciendo el talento humano</p>
-            <h1>Evidencia para decisiones que fortalecen el desarrollo.</h1>
-            <p className="intro">{intro}</p>
-            <a className="cta" href="#contacto">Ir a contacto</a>
-          </div>
-          <div className="opening-photo"><Photo photo={photos[1]} eager /></div>
-        </div>
-      </div>
-    </header>
+    <Hero />
     <main>
       <section className="section services" id="servicios">
         <div className="shell">
